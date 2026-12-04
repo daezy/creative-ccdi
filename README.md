@@ -193,4 +193,4 @@ The Partners page displays the six supplied programme posters and community-even
 
 The homepage highlights the next dated calendar programme below the hero, with its date, programme summary, participation enquiry and upcoming-events link. It checks the Lagos date every minute while open and advances past completed dates. The Creative Community hero uses the supplied group awards photograph.
 
-The homepage event card draws attention with three gentle gold pulses when it first enters view. Reduced-motion visitors receive the static gold indicator.
+The homepage event card draws attention with a continuous, subtle gold border pulse, a travelling top-edge highlight and a blinking indicator when it enters view. The card retains its white background and existing brand colours; reduced-motion visitors receive a static highlight.

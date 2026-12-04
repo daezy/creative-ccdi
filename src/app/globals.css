@@ -9732,37 +9732,85 @@ body {
 .hero-community-group .slot-image { padding: 0; object-fit: contain; }
 .hero-community-group .hero-photo-caption { position: static; }
 
-/* Brief attention cue begins when the upcoming event enters view. */
-.home-next-event-card { position: relative; isolation: isolate; }
+/* Continuous, restrained event highlight in the existing brand palette. */
+.home-next-event-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgb(7 91 55 / .2);
+  background: white;
+  box-shadow: 0 12px 36px rgb(7 62 41 / .07);
+}
 .home-next-event-card::after {
   content: "";
   position: absolute;
-  inset: -4px;
-  border: 3px solid var(--gold);
-  border-radius: 9px;
-  box-shadow: 0 0 0 5px rgb(244 199 68 / .16);
+  inset: 0;
+  border: 2px solid var(--gold);
+  border-radius: inherit;
   pointer-events: none;
-  opacity: 0;
+  opacity: .25;
+}
+.home-event-light {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  overflow: hidden;
+  pointer-events: none;
+  background: rgb(244 199 68 / .2);
+}
+.home-event-light > span {
+  display: block;
+  width: 28%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--gold), #fff4ba, var(--gold), transparent);
+  box-shadow: 0 0 18px var(--gold);
+}
+.home-next-event-copy .eyebrow {
+  display: inline-flex;
+  color: var(--green);
 }
 .home-next-event-copy .eyebrow > span {
-  width: 9px;
-  height: 9px;
+  position: relative;
+  width: 8px;
+  height: 8px;
   background: var(--gold);
   box-shadow: 0 0 0 4px rgb(244 199 68 / .2);
 }
+.home-next-event-copy .eyebrow > span::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  opacity: 0;
+}
 @media (prefers-reduced-motion: no-preference) {
   .home-next-event-card.is-attention::after {
-    animation: event-attention-glow 1.6s var(--ease-in-out) 3;
+    animation: event-attention-glow 3s var(--ease-in-out) infinite;
+  }
+  .home-next-event-card.is-attention .home-event-light > span {
+    animation: event-light-travel 4s linear infinite;
   }
   .home-next-event-card.is-attention .eyebrow > span {
-    animation: event-attention-blink 1.6s var(--ease-in-out) 3;
+    animation: event-attention-blink 2s var(--ease-in-out) infinite;
+  }
+  .home-next-event-card.is-attention .eyebrow > span::after {
+    animation: event-indicator-ring 2s var(--ease-out) infinite;
   }
 }
 @keyframes event-attention-glow {
-  0%, 100% { opacity: 0; }
-  50% { opacity: .9; }
+  0%, 100% { opacity: .2; }
+  50% { opacity: .65; }
 }
 @keyframes event-attention-blink {
   0%, 100% { opacity: 1; }
-  50% { opacity: .2; }
+  50% { opacity: .25; }
+}
+@keyframes event-indicator-ring {
+  0% { transform: scale(.8); opacity: .85; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+@keyframes event-light-travel {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(460%); }
 }

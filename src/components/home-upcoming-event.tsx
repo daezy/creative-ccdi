@@ -65,6 +65,9 @@ export function HomeUpcomingEvent() {
           ref={cardRef}
           className={`home-next-event-card${next ? "" : " is-empty"}${attention ? " is-attention" : ""}`}
         >
+          <div className="home-event-light" aria-hidden="true">
+            <span />
+          </div>
           {next && (
             <div className="home-next-event-date" aria-hidden="true">
               <span>{months[next.month - 1].slice(0, 3)}</span>
