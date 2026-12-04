@@ -188,3 +188,5 @@ See [Launch security checklist](docs/launch-security.md) for the prepared Apache
 The public telephone and direct WhatsApp contact both use `08026264133` (`+2348026264133`). The membership and student registration downloads and their thumbnails use the approved logo, green/orange/red/yellow CCDI lettering and official phone/email details. The Social Enterprise hero pairs the supplied catering-team photo with the Our Kitchen flyer, whose old contact numbers were replaced with the official number. The confirmed YouTube channel is linked from the header, footer, Contact page and organisation SEO data.
 
 The Partners and Donate pages share CCDI’s six project sponsorship opportunities, giving outcomes and partnership methods. Financial support options include monthly, quarterly, yearly and one-off contributions.
+
+The Partners page displays the six supplied programme posters and community-event photographs in a responsive layout, with links to view each complete image at full size.

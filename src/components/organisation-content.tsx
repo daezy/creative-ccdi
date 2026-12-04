@@ -317,6 +317,101 @@ export function PartnershipContent() {
           variant="gold"
         />
       </div>
+      <section
+        className="content-section partnership-pictures"
+        aria-label="CCDI programmes and community events"
+      >
+        <a
+          href="/images/partners/touch-of-love-outreach.webp"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="View A Touch of Love outreach poster supporting widows, widowers and single mothers, October 2026 (opens in a new tab)"
+        >
+          <img
+            src="/images/partners/touch-of-love-outreach.webp"
+            alt="A Touch of Love outreach poster supporting widows, widowers and single mothers, October 2026"
+            width={1080}
+            height={1080}
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+        <a
+          href="/images/partners/welfare-outreach.webp"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="View A Touch of Love welfare outreach, feeding and caring for less privileged people (opens in a new tab)"
+        >
+          <img
+            src="/images/partners/welfare-outreach.webp"
+            alt="A Touch of Love welfare outreach, feeding and caring for less privileged people"
+            width={720}
+            height={1080}
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+        <a
+          href="/images/partners/childcare-and-education.webp"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="View CCDI Benevolent and Childcare Initiative, protecting children, empowering youth and transforming futures (opens in a new tab)"
+        >
+          <img
+            src="/images/partners/childcare-and-education.webp"
+            alt="CCDI Benevolent and Childcare Initiative, protecting children, empowering youth and transforming futures"
+            width={720}
+            height={1080}
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+        <a
+          href="/images/partners/womens-health-awareness.webp"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="View CCDI women's health awareness, nutrition, fitness, mental health, reproductive health and community support (opens in a new tab)"
+        >
+          <img
+            src="/images/partners/womens-health-awareness.webp"
+            alt="CCDI women's health awareness, nutrition, fitness, mental health, reproductive health and community support"
+            width={1080}
+            height={899}
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+        <a
+          href="/images/partners/creative-community.webp"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="View Creative Community Initiative, building strong, resilient, peaceful, healthy and value-driven families and communities (opens in a new tab)"
+        >
+          <img
+            src="/images/partners/creative-community.webp"
+            alt="Creative Community Initiative, building strong, resilient, peaceful, healthy and value-driven families and communities"
+            width={720}
+            height={1080}
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+        <a
+          href="/images/partners/couples-blissful-day.webp"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="View Couples receiving awards at CCDI's Couples Blissful Day Out (opens in a new tab)"
+        >
+          <img
+            src="/images/partners/couples-blissful-day.webp"
+            alt="Couples receiving awards at CCDI's Couples Blissful Day Out"
+            width={1280}
+            height={853}
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+      </section>
       <section className="content-section">
         <Eyebrow>Donate · Sponsor a project · Partner with us</Eyebrow>
         <h2>Your Giving Can Make a Difference</h2>

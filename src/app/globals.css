@@ -9627,3 +9627,30 @@ body {
     padding: 16px 22px 24px;
   }
 }
+
+.partnership-pictures {
+  columns: 3;
+  column-gap: 24px;
+}
+.partnership-pictures > a {
+  display: block;
+  margin-bottom: 24px;
+  break-inside: avoid;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.partnership-pictures img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.partnership-pictures > a:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 5px;
+}
+@media (max-width: 1000px) {
+  .partnership-pictures { columns: 2; }
+}
+@media (max-width: 600px) {
+  .partnership-pictures { columns: 1; }
+}
