@@ -243,7 +243,18 @@ export function Hero() {
   }, []);
   const slide = slides[active];
   const arm = active > 1 ? heroArms[active - 2] : null;
-  const currentArmPhoto = arm ? armPhoto(arm.slug, "hero") : undefined;
+  const currentArmPhoto =
+    arm?.slug === "creative-community"
+      ? {
+          src: "/images/partners/couples-blissful-day.webp",
+          alt: "Couples receiving awards together at CCDI’s Couples Blissful Day Out",
+          width: 1280,
+          height: 853,
+          contain: true,
+        }
+      : arm
+        ? armPhoto(arm.slug, "hero")
+        : undefined;
   const slideMs = slide.duration;
   const running = playing && !focused && !reducedMotion && introDone;
   useLayoutEffect(() => {
@@ -506,7 +517,7 @@ export function Hero() {
                 </figure>
               ) : (
                 <div
-                  className={`hero-photo-main${currentArmPhoto ? " hero-arm-group" : ""}`}
+                  className={`hero-photo-main${currentArmPhoto ? " hero-arm-group" : ""}${arm!.slug === "creative-community" ? " hero-community-group" : ""}`}
                   style={
                     currentArmPhoto
                       ? {

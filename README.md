@@ -190,3 +190,5 @@ The public telephone and direct WhatsApp contact both use `08026264133` (`+23480
 The Partners and Donate pages share CCDI’s six project sponsorship opportunities, giving outcomes and partnership methods. Financial support options include monthly, quarterly, yearly and one-off contributions.
 
 The Partners page displays the six supplied programme posters and community-event photographs in a responsive layout, with links to view each complete image at full size.
+
+The homepage highlights the next dated calendar programme below the hero, with its date, programme summary, participation enquiry and upcoming-events link. It checks the Lagos date every minute while open and advances past completed dates. The Creative Community hero uses the supplied group awards photograph.
