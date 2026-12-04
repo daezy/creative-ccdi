@@ -9742,11 +9742,13 @@ body {
   .home-next-event-card.is-collapsed { width: 220px; }
   .home-event-panel h2 { font-size: 21px; }
 }
+/* Blink the entire reminder, in both its expanded and collapsed states. */
 @media (prefers-reduced-motion: no-preference) {
-  .home-next-event-card.is-attention::after { animation: event-attention-glow 3s var(--ease-in-out) infinite; }
-  .home-next-event-card.is-attention .home-event-light > span { animation: event-light-travel 4s linear infinite; }
-  .home-next-event-card.is-attention .home-event-indicator { animation: event-attention-blink 2s var(--ease-in-out) infinite; }
+  .home-next-event-card.is-attention {
+    animation: event-card-blink 1.6s steps(1, end) infinite;
+  }
 }
-@keyframes event-attention-glow { 0%, 100% { opacity: .2; } 50% { opacity: .65; } }
-@keyframes event-attention-blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
-@keyframes event-light-travel { 0% { transform: translateX(-100%); } 100% { transform: translateX(460%); } }
+@keyframes event-card-blink {
+  0%, 65% { opacity: 1; }
+  65.01%, 100% { opacity: .18; }
+}
