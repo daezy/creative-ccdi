@@ -9731,3 +9731,38 @@ body {
 .hero-community-group > .photo-slot { height: auto; min-height: 0; aspect-ratio: 1280 / 853; background: var(--green-dark); }
 .hero-community-group .slot-image { padding: 0; object-fit: contain; }
 .hero-community-group .hero-photo-caption { position: static; }
+
+/* Brief attention cue begins when the upcoming event enters view. */
+.home-next-event-card { position: relative; isolation: isolate; }
+.home-next-event-card::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 3px solid var(--gold);
+  border-radius: 9px;
+  box-shadow: 0 0 0 5px rgb(244 199 68 / .16);
+  pointer-events: none;
+  opacity: 0;
+}
+.home-next-event-copy .eyebrow > span {
+  width: 9px;
+  height: 9px;
+  background: var(--gold);
+  box-shadow: 0 0 0 4px rgb(244 199 68 / .2);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-next-event-card.is-attention::after {
+    animation: event-attention-glow 1.6s var(--ease-in-out) 3;
+  }
+  .home-next-event-card.is-attention .eyebrow > span {
+    animation: event-attention-blink 1.6s var(--ease-in-out) 3;
+  }
+}
+@keyframes event-attention-glow {
+  0%, 100% { opacity: 0; }
+  50% { opacity: .9; }
+}
+@keyframes event-attention-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .2; }
+}

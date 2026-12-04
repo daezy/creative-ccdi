@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CalendarDays } from "lucide-react";
 import {
   calendarYear,
@@ -14,6 +14,28 @@ const events = scheduledEvents();
 
 export function HomeUpcomingEvent() {
   const [today, setToday] = useState("");
+  const [attention, setAttention] = useState(false);
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const card = cardRef.current;
+    if (!card) return;
+    if (!("IntersectionObserver" in window)) {
+      setAttention(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setAttention(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 },
+    );
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const updateDate = () => {
@@ -39,7 +61,10 @@ export function HomeUpcomingEvent() {
       aria-labelledby="home-next-event-title"
     >
       <div className="container">
-        <div className={`home-next-event-card${next ? "" : " is-empty"}`}>
+        <div
+          ref={cardRef}
+          className={`home-next-event-card${next ? "" : " is-empty"}${attention ? " is-attention" : ""}`}
+        >
           {next && (
             <div className="home-next-event-date" aria-hidden="true">
               <span>{months[next.month - 1].slice(0, 3)}</span>

@@ -192,3 +192,5 @@ The Partners and Donate pages share CCDI’s six project sponsorship opportuniti
 The Partners page displays the six supplied programme posters and community-event photographs in a responsive layout, with links to view each complete image at full size.
 
 The homepage highlights the next dated calendar programme below the hero, with its date, programme summary, participation enquiry and upcoming-events link. It checks the Lagos date every minute while open and advances past completed dates. The Creative Community hero uses the supplied group awards photograph.
+
+The homepage event card draws attention with three gentle gold pulses when it first enters view. Reduced-motion visitors receive the static gold indicator.
