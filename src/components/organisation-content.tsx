@@ -112,10 +112,10 @@ export function Governance() {
       </div>
       <figure className="board-photo">
         <img
-          src="/images/board-of-trustees.jpeg"
+          src="/images/library/trustees-team-2026.webp"
           alt="CCDI Board of Trustees and Management Team group photograph"
-          width={1280}
-          height={759}
+          width={1080}
+          height={639}
           loading="lazy"
         />
         <figcaption>CCDI Board of Trustees &amp; Management Team</figcaption>

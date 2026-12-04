@@ -1260,10 +1260,10 @@
     "contain": false
   },
   "archive-020": {
-    "src": "/images/library/archive-020.webp",
+    "src": "/images/library/trustees-team-2026.webp",
     "alt": "CCDI Board of Trustees group photograph",
-    "width": 1280,
-    "height": 759,
+    "width": 1080,
+    "height": 639,
     "category": "Team",
     "source": "images/board-of-trustees.jpeg",
     "id": 20,
@@ -1300,12 +1300,12 @@
     "contain": true
   },
   "archive-032": {
-    "src": "/images/library/archive-032.webp",
+    "src": "/images/library/trustees-team-2026.webp",
     "alt": "CCDI team and facilitators together",
-    "width": 1280,
-    "height": 759,
+    "width": 1080,
+    "height": 639,
     "category": "Team",
-    "source": "images/management-team-and-facilitators/PHOTO-2026-10-21-14-46-48.jpg",
+    "source": "images/board-of-trustees.jpeg",
     "id": 32,
     "contain": false
   },
