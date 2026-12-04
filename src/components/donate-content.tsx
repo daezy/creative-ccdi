@@ -76,6 +76,9 @@ const outcomes = [
 
 const partnerWays = [
   { label: "Monthly financial support", icon: CalendarHeart },
+  { label: "Quarterly financial support", icon: CalendarHeart },
+  { label: "Yearly financial support", icon: CalendarHeart },
+  { label: "One-off financial support", icon: CalendarHeart },
   { label: "Project sponsorship", icon: FolderHeart },
   { label: "Skills and professional expertise", icon: Lightbulb },
   { label: "Equipment and material donations", icon: Package },
@@ -100,14 +103,7 @@ export function DonateContent() {
             make a difference.
           </h2>
           <p>Your partnership can help us:</p>
-          <ul className="check-list">
-            {outcomes.map((t) => (
-              <li key={t}>
-                <Check size={17} aria-hidden="true" />
-                {t}
-              </li>
-            ))}
-          </ul>
+          <GivingOutcomes />
           <div className="editorial-note">
             <ShieldCheck size={24} aria-hidden="true" />
             <p>
@@ -122,83 +118,114 @@ export function DonateContent() {
         <SupportSelector options={donorProjects} />
       </div>
 
-      <section className="content-section donor-projects" id="sponsor-a-project">
-        <SectionHead
-          eyebrow="Sponsor a project"
-          title="Choose where your gift goes."
-        >
-          Each project is part of CCDI’s ongoing work. Talk to us about
-          funding a programme, a group of learners, or a single event.
-        </SectionHead>
-        <ol className="donor-project-grid">
-          {donorProjects.map((project, i) => {
-            const photo = library[project.photo];
-            return (
-              <li className="donor-project" key={project.title}>
-                <div className="donor-project-photo">
-                  <img
-                    src={photo.src}
-                    alt={photo.alt}
-                    loading="lazy"
-                    decoding="async"
-                    width={640}
-                    height={480}
-                    {...responsive(photo.src, photo.width, SIZES.third)}
-                  />
-                </div>
-                <span className="donor-project-icon">
-                  <Icon name={project.icon} size={22} />
-                </span>
-                <div className="donor-project-copy">
-                  <p className="donor-project-kind">
-                    <span className="number-label">0{i + 1}</span>
-                    {project.kind}
-                  </p>
-                  <h3>{project.title}</h3>
-                  <p>{project.description}</p>
-                  <TextLink href={enquiry(`Sponsoring: ${project.title}`)}>
-                    Sponsor this project
-                  </TextLink>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
-      </section>
+      <DonorProjectOpportunities />
 
-      <section
-        className="content-section partner-panel"
-        id="become-a-partner"
-        aria-labelledby="become-a-partner-heading"
+      <PartnerGivingOptions />
+    </>
+  );
+}
+
+export function GivingOutcomes() {
+  return (
+    <ul className="check-list">
+      {outcomes.map((t) => (
+        <li key={t}>
+          <Check size={17} aria-hidden="true" />
+          {t}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function DonorProjectOpportunities() {
+  return (
+    <section className="content-section donor-projects" id="sponsor-a-project">
+      <SectionHead
+        eyebrow="Sponsor a project"
+        title="Choose where your gift goes."
       >
-        <div className="partner-panel-intro">
-          <Eyebrow light>Become a CCDI partner</Eyebrow>
-          <h2 id="become-a-partner-heading">
-            Every gift matters. Every partnership counts.{" "}
-            <em>Every life is valuable.</em>
-          </h2>
-          <div className="partner-panel-actions">
-            <Button href={enquiry("Becoming a CCDI partner")} variant="gold">
-              Become a partner
-            </Button>
+        Each project is part of CCDI’s ongoing work. Talk to us about funding a
+        programme, a group of learners, or a single event.
+      </SectionHead>
+      <ol className="donor-project-grid">
+        {donorProjects.map((project, i) => {
+          const photo = library[project.photo];
+          return (
+            <li className="donor-project" key={project.title}>
+              <div className="donor-project-photo">
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  loading="lazy"
+                  decoding="async"
+                  width={640}
+                  height={480}
+                  {...responsive(photo.src, photo.width, SIZES.third)}
+                />
+              </div>
+              <span className="donor-project-icon">
+                <Icon name={project.icon} size={22} />
+              </span>
+              <div className="donor-project-copy">
+                <p className="donor-project-kind">
+                  <span className="number-label">0{i + 1}</span>
+                  {project.kind}
+                </p>
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <TextLink href={enquiry(`Sponsoring: ${project.title}`)}>
+                  Sponsor this project
+                </TextLink>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}
+
+export function PartnerGivingOptions({
+  showPartnershipLink = true,
+}: {
+  showPartnershipLink?: boolean;
+}) {
+  return (
+    <section
+      className="content-section partner-panel"
+      id="become-a-partner"
+      aria-labelledby="become-a-partner-heading"
+    >
+      <div className="partner-panel-intro">
+        <Eyebrow light>Become a CCDI partner</Eyebrow>
+        <h2 id="become-a-partner-heading">
+          Every gift matters. Every partnership counts.{" "}
+          <em>Every life is valuable.</em>
+        </h2>
+        <div className="partner-panel-actions">
+          <Button href={enquiry("Becoming a CCDI partner")} variant="gold">
+            Become a partner
+          </Button>
+          {showPartnershipLink && (
             <Link className="partner-panel-link" href="/partners/">
               Partnership at CCDI
               <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
-          </div>
+          )}
         </div>
-        <div>
-          <p className="partner-panel-lead">You may partner with us through:</p>
-          <ul className="partner-ways">
-            {partnerWays.map(({ label, icon: WayIcon }) => (
-              <li key={label}>
-                <WayIcon size={22} strokeWidth={1.5} aria-hidden="true" />
-                {label}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    </>
+      </div>
+      <div>
+        <p className="partner-panel-lead">You may partner with us through:</p>
+        <ul className="partner-ways">
+          {partnerWays.map(({ label, icon: WayIcon }) => (
+            <li key={label}>
+              <WayIcon size={22} strokeWidth={1.5} aria-hidden="true" />
+              {label}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }

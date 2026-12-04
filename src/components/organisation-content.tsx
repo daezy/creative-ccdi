@@ -1,3 +1,8 @@
+import {
+  DonorProjectOpportunities,
+  GivingOutcomes,
+  PartnerGivingOptions,
+} from "./donate-content";
 import { MembershipContent } from "./document-content";
 import { FormCallout } from "./document-library";
 import {
@@ -312,6 +317,14 @@ export function PartnershipContent() {
           variant="gold"
         />
       </div>
+      <section className="content-section">
+        <Eyebrow>Donate · Sponsor a project · Partner with us</Eyebrow>
+        <h2>Your Giving Can Make a Difference</h2>
+        <p>Your partnership can help us:</p>
+        <GivingOutcomes />
+      </section>
+      <DonorProjectOpportunities />
+      <PartnerGivingOptions showPartnershipLink={false} />
       <section className="content-section" id="partnership-opportunities">
         <SectionHead
           eyebrow="Collaboration"
