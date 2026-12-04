@@ -1,4 +1,3 @@
-import { HomeUpcomingEvent } from "@/components/home-upcoming-event";
 import { pageMetadata } from "@/lib/seo";
 import { PageStructuredData } from "@/components/structured-data";
 import {
@@ -47,7 +46,6 @@ export default function Home() {
           </a>
         </div>
       </section>
-      <HomeUpcomingEvent />
       <PurposeOverview />
       <section className="section about-section story-introduction">
         <div className="container about-grid">

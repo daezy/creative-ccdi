@@ -9661,7 +9661,7 @@ body {
 .hero-community-group .hero-photo-caption { position: static; }
 
 
-/* A compact event reminder stays within reach while browsing the homepage. */
+/* A compact event reminder stays within reach while browsing the site. */
 .home-next-event-card {
   position: fixed;
   right: max(24px, env(safe-area-inset-right));

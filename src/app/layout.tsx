@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { HomeUpcomingEvent } from "@/components/home-upcoming-event";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Motion } from "@/components/motion";
@@ -86,6 +87,7 @@ export default function RootLayout({
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <HomeUpcomingEvent />
         <PageCurtain />
         <Motion />
         <StructuredData data={siteStructuredData} />
